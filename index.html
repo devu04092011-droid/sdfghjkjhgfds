@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraftByte - Premium Minecraft Hosting</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;500;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --dark-bg: #0f172a;
+            --dark-card: #1e293b;
+            --dark-border: #334155;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-purple: #8b5cf6;
+            --text-light: #f1f5f9;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --glow-blue: rgba(59, 130, 246, 0.3);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark-bg), #111827);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 28px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+            font-weight: bold;
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 0 20px var(--glow-blue);
+        }
+
+        .btn {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: var(--text-light);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            background: rgba(59, 130, 246, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-discord {
+            background: rgba(88, 101, 242, 0.2);
+            border: 1px solid rgba(88, 101, 242, 0.4);
+        }
+
+        .btn-discord:hover {
+            background: rgba(88, 101, 242, 0.3);
+            box-shadow: 0 5px 15px rgba(88, 101, 242, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            position: relative;
+            display: block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 3px;
+        }
+
+        /* Plans Section */
+        .plans-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .plan-card {
+            text-align: center;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .plan-name {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--accent-blue);
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        .plan-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-icon {
+            width: 24px;
+            text-align: center;
+            color: var(--accent-blue);
+        }
+
+        /* Invite Plans Section */
+        .invite-plans {
+            margin-bottom: 80px;
+            text-align: center;
+        }
+
+        .invite-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .invite-card {
+            text-align: center;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .invite-amount {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--accent-purple);
+        }
+
+        /* Features Section */
+        .features {
+            margin-bottom: 80px;
+            text-align: center;
+        }
+
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            height: 100%;
+        }
+
+        .feature-icon-large {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-blue);
+        }
+
+        .feature-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        /* Panel Section */
+        .panel-section {
+            max-width: 800px;
+            margin: 0 auto 80px;
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        .panel-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .panel-section p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        .contact-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-section p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-muted);
+            border-top: 1px solid var(--dark-border);
+            margin-top: 40px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .plans-container,
+            .features-container,
+            .invite-container {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+        
+        .section-wrapper {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="craft.jpg"></div>
+                <div>CraftByte</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#plans">Plans</a></li>
+                    <li><a href="#invite">Invite Plans</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#panel">Panel</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section id="home" class="hero">
+            <h1 class="fade-in">Premium Minecraft Hosting</h1>
+            <p class="fade-in delay-1">Experience the ultimate Minecraft hosting with CraftByte's powerful servers, blazing fast performance, and reliable uptime.</p>
+            <a href="#" class="btn btn-discord fade-in delay-2"><i class="fab fa-discord"></i> Join Discord</a>
+        </section>
+
+        <section id="plans" class="section-wrapper">
+            <h2 class="section-title fade-in">Hosting Plans</h2>
+            <div class="plans-container">
+                <div class="glass-card plan-card fade-in">
+                    <h3 class="plan-name">2GB Budget</h3>
+                    <div class="plan-price">₹39/mo</div>
+                    <ul class="plan-features">
+                        <li><span class="feature-icon">💾</span> RAM: 2GB</li>
+                        <li><span class="feature-icon">⚡</span> vCores: 1</li>
+                        <li><span class="feature-icon">💿</span> Storage: 20GB</li>
+                        <li><span class="feature-icon">🌐</span> Unlimited Slots</li>
+                    </ul>
+                    <a href="#" class="btn"><i class="fab fa-discord"></i> Buy Now</a>
+                </div>
+
+                <div class="glass-card plan-card fade-in delay-1">
+                    <h3 class="plan-name">4GB Standard</h3>
+                    <div class="plan-price">₹79/mo</div>
+                    <ul class="plan-features">
+                        <li><span class="feature-icon">💾</span> RAM: 4GB</li>
+                        <li><span class="feature-icon">⚡</span> vCores: 1.5</li>
+                        <li><span class="feature-icon">💿</span> Storage: 30GB</li>
+                        <li><span class="feature-icon">🌐</span> Unlimited Slots</li>
+                    </ul>
+                    <a href="#" class="btn"><i class="fab fa-discord"></i> Buy Now</a>
+                </div>
+
+                <div class="glass-card plan-card fade-in delay-2">
+                    <h3 class="plan-name">6GB Pro</h3>
+                    <div class="plan-price">₹129/mo</div>
+                    <ul class="plan-features">
+                        <li><span class="feature-icon">💾</span> RAM: 6GB</li>
+                        <li><span class="feature-icon">⚡</span> vCores: 2</li>
+                        <li><span class="feature-icon">💿</span> Storage: 40GB</li>
+                        <li><span class="feature-icon">🌐</span> Unlimited Slots</li>
+                    </ul>
+                    <a href="#" class="btn"><i class="fab fa-discord"></i> Buy Now</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="invite" class="section-wrapper">
+            <h2 class="section-title fade-in">Invite Plans</h2>
+            <div class="invite-container">
+                <div class="glass-card invite-card fade-in">
+                    <h3 class="invite-amount">Free Plan</h3>
+                    <div class="plan-price">0 Invites</div>
+                    <ul class="plan-features">
+                        <li><span class="feature-icon">💾</span> RAM: 2GB</li>
+                        <li><span class="feature-icon">⚡</span> vCores: 0.5</li>
+                        <li><span class="feature-icon">💿</span> Storage: 5GB</li>
+                        <li><span class="feature-icon">🔧</span> Intel E-5</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card invite-card fade-in delay-1">
+                    <h3 class="invite-amount">3 Invites</h3>
+                    <div class="plan-price">3 Invites</div>
+                    <ul class="plan-features">
+                        <li><span class="feature-icon">💾</span> RAM: 4GB</li>
+                        <li><span class="feature-icon">⚡</span> vCores: 0.5</li>
+                        <li><span class="feature-icon">💿</span> Storage: 10GB</li>
+                        <li><span class="feature-icon">🔧</span> Intel E-5</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card invite-card fade-in delay-2">
+                    <h3 class="invite-amount">6 Invites</h3>
+                    <div class="plan-price">6 Invites</div>
+                    <ul class="plan-features">
+                        <li><span class="feature-icon">💾</span> RAM: 8GB</li>
+                        <li><span class="feature-icon">⚡</span> vCores: 1</li>
+                        <li><span class="feature-icon">💿</span> Storage: 15GB</li>
+                        <li><span class="feature-icon">🔧</span> Intel E-5</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card invite-card fade-in delay-3">
+                    <h3 class="invite-amount">9 Invites</h3>
+                    <div class="plan-price">9 Invites</div>
+                    <ul class="plan-features">
+                        <li><span class="feature-icon">💾</span> RAM: 12GB</li>
+                        <li><span class="feature-icon">⚡</span> vCores: 2</li>
+                        <li><span class="feature-icon">💿</span> Storage: 20GB</li>
+                        <li><span class="feature-icon">🔧</span> Intel E-5</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section-wrapper">
+            <h2 class="section-title fade-in">Why Choose CraftByte</h2>
+            <div class="features-container">
+                <div class="glass-card feature-card fade-in">
+                    <div class="feature-icon-large">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3 class="feature-title">Smooth Gameplay</h3>
+                    <p>No lag, no delays, just seamless Minecraft experience</p>
+                </div>
+
+                <div class="glass-card feature-card fade-in delay-1">
+                    <div class="feature-icon-large">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Strong DDoS Protection</h3>
+                    <p>Enterprise-grade protection against attacks</p>
+                </div>
+
+                <div class="glass-card feature-card fade-in delay-2">
+                    <div class="feature-icon-large">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Ryzen 9 7900 Performance</h3>
+                    <p>Beastly processing power for your server</p>
+                </div>
+
+                <div class="glass-card feature-card fade-in">
+                    <div class="feature-icon-large">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3 class="feature-title">Premium Hardware</h3>
+                    <p>Top-tier components for maximum reliability</p>
+                </div>
+
+                <div class="glass-card feature-card fade-in delay-1">
+                    <div class="feature-icon-large">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <h3 class="feature-title">Best Price in Market</h3>
+                    <p>High-end performance at an affordable price</p>
+                </div>
+
+                <div class="glass-card feature-card fade-in delay-2">
+                    <div class="feature-icon-large">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-title">Instant Setup</h3>
+                    <p>Your server is ready in seconds, not hours</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel">
+            <div class="glass-card panel-section fade-in">
+                <h2>Control Panel</h2>
+                <p>Panel not available yet. Request access via Discord.</p>
+                <a href="#" class="btn btn-discord"><i class="fab fa-discord"></i> Join Discord</a>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="glass-card contact-section fade-in">
+                <h2>Need Help?</h2>
+                <p>Join our Discord server to open a ticket and get support from our team.</p>
+                <a href="#" class="btn btn-discord"><i class="fab fa-discord"></i> Join Discord</a>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2023 CraftByte Hosting. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                    }
+                });
+            });
+            
+            fadeElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transition = 'opacity 0.5s ease-in-out';
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
